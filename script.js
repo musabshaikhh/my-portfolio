@@ -32,7 +32,7 @@
             }
           });
         },
-        { threshold: 0.1 },
+        { threshold: 0.15 },
       );
       document
         .querySelectorAll(".fade-up")
@@ -74,3 +74,16 @@
           document.getElementById("github-repos").innerHTML =
             '<p style="color:var(--fg-muted);text-align:center;grid-column:1/-1;">Could not load repos.</p>';
         });
+      // Smooth scroll for nav links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          const href = this.getAttribute("href");
+          if (href !== "#") {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) {
+              target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          }
+        });
+      });
